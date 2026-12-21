@@ -1,0 +1,17 @@
+services:
+  server:
+    build: ./server
+    ports:
+      - "3003:3003"
+    env_file:
+      - ./server/.env      # MONGO_URI, JWT_SECRET, PORT stay out of the image
+
+  client:
+    build:
+      context: ./client
+      args:
+        VITE_API_URL: http://localhost:3003
+    ports:
+      - "8080:80"
+    depends_on:
+      - server
