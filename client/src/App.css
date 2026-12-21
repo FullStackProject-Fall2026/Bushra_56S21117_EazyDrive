@@ -1,0 +1,1232 @@
+/* =========================================================
+   Shared theme (same as Login)
+   ========================================================= */
+:root {
+  --grad-start: #193b5b;
+  --grad-end: #193b5b;
+  --main-gradient: linear-gradient(135deg, var(--grad-start), var(--grad-end));
+  --card-radius: 12px;
+  --card-border: 1px solid #e0e0e0;
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================================
+     Login (unchanged)
+     ========================================================= */
+.login-page {
+  min-height: 100vh;
+  background: var(--main-gradient);
+}
+
+.login-box {
+  background-color: white;
+  padding: 35px;
+  border-radius: var(--card-radius);
+  border: var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+.login-box h2 {
+  font-weight: 600;
+}
+
+.login-box .form-control {
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+.login-box .btn {
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* =========================================================
+     Home layout
+     ========================================================= */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--main-gradient);
+  background-attachment: fixed;
+}
+
+.dashboard-body {
+  flex: 1;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+/* White card – same look as .login-box */
+.card-box {
+  background-color: white;
+  border-radius: var(--card-radius);
+  border: var(--card-border);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.card-box .btn,
+.post-card .btn,
+.modal .btn {
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* =========================================================
+     Header
+     ========================================================= */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 28px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  cursor: pointer;
+  color: white;
+}
+
+.brand-main {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.brand-accent {
+  margin-left: 4px;
+  color: #ffd86b;
+}
+
+.brand-sub {
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+.header-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-icon {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 1.15rem;
+  transition: background 0.2s;
+}
+
+.nav-icon:hover,
+.nav-icon.active {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+}
+
+/* =========================================================
+     User (left sidebar)
+     ========================================================= */
+.sidebar-left .user-card {
+  position: sticky;
+  top: 90px;
+  padding: 0 24px 24px;
+}
+
+.user-card-top {
+  height: 80px;
+  margin: 0 -24px;
+  background: var(--main-gradient);
+}
+
+.user-avatar-wrap {
+  margin-top: -55px;
+  display: flex;
+  justify-content: center;
+}
+
+.user-avatar-wrap .avatar {
+  border: 4px solid white;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.user-card h4 {
+  font-weight: 600;
+}
+
+.user-stats {
+  padding: 8px 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+/* Avatar (shared) */
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.avatar-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--main-gradient);
+  color: white;
+  font-weight: 600;
+}
+
+/* =========================================================
+     Center feed column
+     ========================================================= */
+.feed-section {
+  width: 100%;
+}
+
+/* Home grid: cards sit close together and scale with the screen */
+.home-container {
+  max-width: 1800px;
+  padding-left: 3%;
+  padding-right: 3%;
+}
+
+/* =========================================================
+     SharePost (composer)
+     ========================================================= */
+.share-card {
+  margin-bottom: 20px;
+}
+
+/* Put your banner image in /public/banner.jpg – gradient shows if missing */
+.share-banner {
+  height: 90px;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px 18px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(102, 126, 234, 0.55),
+      rgba(118, 75, 162, 0.55)
+    ),
+    url("/banner.jpg") center / cover no-repeat,
+    var(--main-gradient);
+}
+
+.share-banner-title {
+  color: white;
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin: 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.composer-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.share-input {
+  flex: 1;
+  border: none;
+  background: #f0f2f5;
+  border-radius: 18px;
+  padding: 10px 16px;
+  resize: none;
+  min-height: 44px;
+}
+
+.share-input:focus {
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.35);
+}
+
+.composer-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 24px;
+  margin: 6px 0 0 56px;
+}
+
+.composer-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #eef0f3;
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+.ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: #65676b;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+
+.ghost-btn:hover:not(:disabled) {
+  background: #f0f2f5;
+}
+
+.ghost-btn.loc-on,
+.ghost-btn .loc-icon {
+  color: #198754;
+}
+
+.btn-gradient {
+  background: var(--main-gradient);
+  border: none;
+  color: white;
+  padding: 8px 22px !important;
+  border-radius: 20px !important;
+}
+
+.btn-gradient:hover:not(:disabled) {
+  color: white;
+  filter: brightness(1.07);
+}
+
+.btn-gradient:disabled {
+  opacity: 0.55;
+  color: white;
+}
+
+.location-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #e8f5e9;
+  color: #198754;
+}
+
+.chip-close {
+  cursor: pointer;
+}
+
+/* =========================================================
+     Posts
+     ========================================================= */
+.post-card {
+  background: white;
+  border-radius: var(--card-radius);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  margin-bottom: 16px;
+}
+
+.post-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px 6px;
+}
+
+.post-author {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.post-meta {
+  font-size: 0.8rem;
+  color: #65676b;
+}
+
+.post-meta a {
+  color: #198754;
+  text-decoration: none;
+}
+
+.post-meta a:hover {
+  text-decoration: underline;
+}
+
+.badge-you {
+  font-size: 0.65rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--main-gradient);
+  color: white;
+  vertical-align: middle;
+}
+
+.post-menu-btn {
+  margin-left: auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none !important;
+  background: transparent !important;
+  color: #65676b !important;
+  padding: 0 !important;
+}
+
+.post-menu-btn:hover {
+  background: #f0f2f5 !important;
+}
+
+.post-menu .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+}
+
+.post-msg {
+  padding: 4px 16px 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+.post-msg.short {
+  font-size: 1.35rem;
+}
+
+.post-edited {
+  font-style: italic;
+}
+
+.delete-preview {
+  padding: 10px 12px;
+  border-left: 3px solid #dc3545;
+  background: #f8f9fa;
+  border-radius: 4px;
+  white-space: pre-wrap;
+}
+
+.modal-content {
+  border-radius: var(--card-radius);
+  border: none;
+  box-shadow: var(--card-shadow);
+}
+
+/* =========================================================
+     Right sidebar
+     ========================================================= */
+.sidebar-right .side-card {
+  position: sticky;
+  top: 90px;
+  padding: 18px;
+}
+
+.side-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.side-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.side-person + .side-person {
+  border-top: 1px solid #f0f2f5;
+}
+
+.online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #31a24c;
+  margin-left: auto;
+}
+
+/* =========================================================
+     Footer
+     ========================================================= */
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 28px;
+  font-size: 0.85rem;
+  color: white;
+  background: rgba(0, 0, 0, 0.15);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.app-footer a {
+  color: white;
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.app-footer a:hover {
+  opacity: 1;
+}
+
+.footer-links,
+.footer-social {
+  display: flex;
+  gap: 18px;
+}
+
+.footer-social a {
+  font-size: 1.2rem;
+}
+
+.footer-copy {
+  opacity: 0.85;
+}
+
+/* =========================================================
+     Profile update page
+     ========================================================= */
+.profile-card {
+  overflow: hidden;
+}
+
+.profile-side {
+  background: var(--main-gradient);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+}
+.profile-card .profile-form {
+  padding: 35px 40px;
+}
+
+.profile-pic-wrap {
+  position: relative;
+}
+
+.profile-pic-wrap .avatar {
+  border: 5px solid white;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.camera-btn {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid white;
+  background: #212529;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s;
+}
+
+.camera-btn:hover:not(:disabled) {
+  transform: scale(1.08);
+}
+
+.upload-progress {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.upload-progress .progress-bar {
+  background: white;
+}
+
+.upload-ok {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.85rem;
+  color: white;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.undo-btn {
+  margin-left: 8px;
+  border: none;
+  background: transparent;
+  color: white;
+  opacity: 0.8;
+}
+
+.undo-btn:hover {
+  opacity: 1;
+}
+
+.profile-form {
+  padding: 35px;
+}
+
+.profile-form h2 {
+  font-weight: 600;
+}
+
+.profile-form .form-control {
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+.profile-form .btn {
+  padding: 10px;
+  border-radius: 6px !important;
+  font-weight: 500;
+}
+
+.section-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #6c757d;
+  border-top: 1px solid #eee;
+  padding-top: 14px;
+  margin: 8px 0 10px;
+}
+
+.field-error {
+  color: red;
+  font-size: 0.85rem;
+  margin: 4px 0 0;
+}
+
+/* =========================================================
+     Small screens
+     ========================================================= */
+@media (max-width: 767px) {
+  .sidebar-left .user-card,
+  .sidebar-right .side-card {
+    position: static;
+  }
+  .app-header,
+  .app-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* ==============================
+   REGISTRATION PAGE
+================================ */
+
+.registration-page {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #eeeeee;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+}
+
+/* ==============================
+   REGISTRATION BOX
+================================ */
+
+.registration-box {
+  width: 100%;
+  max-width: 500px;
+  min-height: 390px;
+
+  margin: auto;
+
+  background-color: #ffffff;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 30px 20px 32px;
+}
+
+/* ==============================
+   EASYDRIVE LOGO
+================================ */
+
+.registration-logo {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.car-logo {
+  font-size: 42px;
+  color: #1671b8;
+  height: 48px;
+}
+
+.registration-logo h2 {
+  color: #193b5b;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.registration-logo p {
+  color: #193b5b;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+/* ==============================
+   WELCOME SECTION
+================================ */
+
+.welcome-section {
+  width: 260px;
+  margin-bottom: 10px;
+}
+
+.welcome-section h3 {
+  color: #193b5b;
+  font-size: 19px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.welcome-section p {
+  color: #263b50;
+  font-size: 13px;
+  margin: 3px 0 0;
+}
+
+/* ==============================
+   REGISTRATION FORM
+================================ */
+
+.easy-registration-form {
+  width: 260px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 11px;
+}
+
+/* ==============================
+   INPUT FIELDS
+================================ */
+
+.easy-input-group {
+  width: 100%;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+
+  border: 1px solid #263e50;
+  border-radius: 8px;
+
+  padding: 0 10px;
+  margin: 0;
+
+  background-color: #ffffff;
+
+  transition: 0.2s;
+}
+
+.easy-input-group:focus-within {
+  border: 2px solid #193b5b;
+}
+
+/* ==============================
+   REACT ICONS
+================================ */
+
+.input-icon {
+  width: 18px;
+  min-width: 18px;
+
+  font-size: 15px;
+  color: #172b3d;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==============================
+   INPUT TEXT
+================================ */
+
+.easy-input {
+  width: 100%;
+  height: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  font-size: 13px;
+  padding-left: 9px;
+
+  color: #263b50;
+}
+
+.easy-input::placeholder {
+  color: #999999;
+}
+
+/* ==============================
+   VALIDATION ERROR
+================================ */
+
+.error-message {
+  color: red;
+  font-size: 11px;
+
+  width: 260px;
+
+  margin: -7px 0 0;
+}
+
+/* ==============================
+   REGISTER BUTTON
+================================ */
+
+.easy-register-button {
+  width: 90%;
+  height: 38px;
+
+  margin: 3px auto 0;
+
+  background-color: #193b5b !important;
+
+  border: none !important;
+  border-radius: 8px !important;
+
+  color: white !important;
+
+  font-size: 16px;
+  font-weight: bold;
+
+  padding: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transition: 0.3s;
+}
+
+.easy-register-button:hover {
+  background-color: #24577f !important;
+}
+
+.easy-register-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==============================
+   SIGN IN SECTION
+================================ */
+
+.easy-signin {
+  margin-top: 12px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  font-size: 12px;
+  color: #172b3d;
+}
+
+.easy-signin a {
+  color: #193b5b;
+
+  font-weight: bold;
+
+  text-decoration: none;
+}
+
+.easy-signin a:hover {
+  text-decoration: underline;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 480px) {
+  .registration-page {
+    padding: 10px;
+  }
+
+  .registration-box {
+    max-width: 100%;
+    padding: 25px 15px;
+  }
+
+  .easy-registration-form {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .welcome-section {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .error-message {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+/* ==============================
+   LOGIN PAGE
+================================ */
+
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #eeeeee;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+}
+
+.login-container {
+  max-width: 1000px;
+  min-height: 650px;
+
+  display: flex;
+  padding: 0;
+
+  background-color: white;
+}
+
+/* ==============================
+   LEFT IMAGE SECTION
+================================ */
+
+.login-image-section {
+  width: 42%;
+  min-height: 650px;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+.login-car-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+/* ==============================
+   RIGHT LOGIN SECTION
+================================ */
+
+.login-form-section {
+  width: 58%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: #ffffff;
+  padding: 35px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 400px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==============================
+   LOGO
+================================ */
+
+.login-logo {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.login-car-logo {
+  font-size: 55px;
+  color: #1671b8;
+  margin-bottom: -5px;
+}
+
+.login-logo h2 {
+  color: #193b5b;
+  font-size: 30px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.login-logo p {
+  color: #193b5b;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin: 0;
+}
+
+/* ==============================
+   WELCOME SECTION
+================================ */
+
+.login-welcome {
+  margin-bottom: 17px;
+}
+
+.login-welcome h3 {
+  color: #193b5b;
+  font-size: 25px;
+  font-weight: bold;
+  margin: 0 0 7px;
+}
+
+.login-welcome p {
+  color: #263b50;
+  font-size: 16px;
+  margin: 0;
+}
+
+/* ==============================
+   LOGIN FORM
+================================ */
+
+.easy-login-form {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 11px;
+}
+
+/* ==============================
+   INPUT FIELDS
+================================ */
+
+.login-input-group {
+  width: 100%;
+  height: 49px;
+
+  display: flex;
+  align-items: center;
+
+  border: 2px solid #71808b;
+  border-radius: 10px;
+
+  padding: 0 12px;
+
+  background-color: white;
+  transition: 0.2s;
+}
+
+.login-input-group:focus-within {
+  border-color: #193b5b;
+}
+
+.login-input-icon {
+  font-size: 21px;
+  min-width: 23px;
+  color: #263b50;
+}
+
+.login-input {
+  width: 100%;
+  height: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  font-size: 15px;
+  padding-left: 12px;
+
+  color: #263b50;
+}
+
+.login-input::placeholder {
+  color: #999999;
+}
+
+/* ==============================
+   VALIDATION ERRORS
+================================ */
+
+.login-error {
+  color: red;
+  font-size: 12px;
+  margin: -7px 0 0;
+}
+
+/* ==============================
+   LOGIN BUTTON
+================================ */
+
+.easy-login-button {
+  width: 90%;
+  height: 44px;
+
+  margin: 3px auto 0;
+
+  background-color: #193b5b !important;
+
+  border: none !important;
+  border-radius: 10px !important;
+
+  color: white !important;
+
+  font-size: 18px;
+  font-weight: bold;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transition: 0.3s;
+}
+
+.easy-login-button:hover {
+  background-color: #24577f !important;
+}
+
+.easy-login-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==============================
+   SIGN UP SECTION
+================================ */
+
+.login-signup {
+  text-align: center;
+
+  margin-top: 14px;
+
+  font-size: 15px;
+  color: #263b50;
+}
+
+.login-signup a {
+  color: #193b5b;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.login-signup a:hover {
+  text-decoration: underline;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+  .login-page {
+    padding: 10px;
+  }
+
+  .login-container {
+    flex-direction: column;
+    max-width: 480px;
+  }
+
+  .login-image-section {
+    width: 100%;
+    min-height: 220px;
+    height: 220px;
+  }
+
+  .login-form-section {
+    width: 100%;
+    padding: 30px 22px;
+  }
+
+  .login-logo {
+    margin-bottom: 25px;
+  }
+
+  .login-welcome h3 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 490px) {
+  .login-image-section {
+    height: 180px;
+    min-height: 180px;
+  }
+
+  .login-form-section {
+    padding: 25px 18px;
+  }
+}
+/* FIX: Remove white gap beside login image */
+.login-container {
+  padding: 0 !important;
+  margin: 0 auto !important;
+  overflow: hidden;
+  gap: 0 !important;
+  --bs-gutter-x: 0;
+}
+
+.login-container > .login-image-section {
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+}
+
+.login-image-section img {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  object-fit: cover;
+  margin: 0 !important;
+}
